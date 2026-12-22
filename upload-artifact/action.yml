@@ -1,0 +1,54 @@
+name: Upload Artifact
+description: actions/upload-artifact@v7 (Node 24)
+inputs:
+  name:
+    description: Artifact name
+    required: false
+  path:
+    description: Upload path
+    required: true
+  if-no-files-found:
+    description: No files behavior
+    required: false
+  retention-days:
+    description: Retention days
+    required: false
+  compression-level:
+    description: Compression level
+    required: false
+  overwrite:
+    default: 'false'
+    description: Overwrite same name
+    required: false
+  include-hidden-files:
+    default: 'false'
+    description: Include hidden files
+    required: false
+  archive:
+    default: 'true'
+    description: Archive
+    required: false
+outputs:
+  artifact-id:
+    description: Artifact ID
+    value: ${{ steps.upload.outputs.artifact-id }}
+  artifact-url:
+    description: Download URL
+    value: ${{ steps.upload.outputs.artifact-url }}
+  artifact-digest:
+    description: SHA256 digest
+    value: ${{ steps.upload.outputs.artifact-digest }}
+runs:
+  using: composite
+  steps:
+    - id: upload
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        retention-days: ${{ inputs.retention-days }}
+        compression-level: ${{ inputs.compression-level }}
+        overwrite: ${{ inputs.overwrite }}
+        include-hidden-files: ${{ inputs.include-hidden-files }}
+        archive: ${{ inputs.archive }}

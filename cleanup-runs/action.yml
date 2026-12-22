@@ -1,0 +1,12 @@
+name: Cleanup Runs
+
+runs:
+  using: composite
+  steps:
+    - name: Cleanup Workflow
+      uses: Mattraks/delete-workflow-runs@v2
+      with:
+        token: ${{ env.GH_TOKEN }}
+        repository: ${{ env.GH_REPOSITORY }}
+        retain_days: 0
+        keep_minimum_runs: 0

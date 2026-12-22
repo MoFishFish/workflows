@@ -1,0 +1,34 @@
+name: Checkout
+
+inputs:
+  fetch-depth:
+    required: false
+    default: '0'
+  path:
+    description: 检出到哪个子目录（留空 = workspace 根目录）
+    required: false
+    default: ''
+  sparse-checkout:
+    description: 只检出这些路径（留空 = 全量）
+    required: false
+    default: ''
+  repository:
+    description: 仓库（owner/repo，留空 = 当前仓库）
+    required: false
+    default: ''
+  token:
+    description: 访问 token（跨私有仓库时需要）
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: ${{ inputs.fetch-depth }}
+        path: ${{ inputs.path }}
+        sparse-checkout: ${{ inputs.sparse-checkout }}
+        repository: ${{ inputs.repository || github.repository }}
+        token: ${{ inputs.token || github.token }}

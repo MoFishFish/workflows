@@ -1,0 +1,55 @@
+name: Download Artifact
+description: actions/download-artifact@v8 (Node 24)
+inputs:
+  name:
+    description: Artifact name
+    required: false
+  artifact-ids:
+    description: Artifact IDs
+    required: false
+  path:
+    description: Download path
+    required: false
+  pattern:
+    description: Glob pattern
+    required: false
+  merge-multiple:
+    default: 'false'
+    description: Merge into one dir
+    required: false
+  github-token:
+    description: Token
+    required: false
+  repository:
+    description: Repository
+    required: false
+  run-id:
+    description: Run ID
+    required: false
+  skip-decompress:
+    default: 'false'
+    description: Skip decompress
+    required: false
+  digest-mismatch:
+    description: Digest mismatch behavior
+    required: false
+outputs:
+  download-path:
+    description: Download path
+    value: ${{ steps.download.outputs.download-path }}
+runs:
+  using: composite
+  steps:
+    - id: download
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.name }}
+        artifact-ids: ${{ inputs.artifact-ids }}
+        path: ${{ inputs.path }}
+        pattern: ${{ inputs.pattern }}
+        merge-multiple: ${{ inputs.merge-multiple }}
+        github-token: ${{ inputs.github-token }}
+        repository: ${{ inputs.repository }}
+        run-id: ${{ inputs.run-id }}
+        skip-decompress: ${{ inputs.skip-decompress }}
+        digest-mismatch: ${{ inputs.digest-mismatch }}

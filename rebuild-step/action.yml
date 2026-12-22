@@ -1,0 +1,31 @@
+name: Rebuild Branch
+
+inputs:
+  message:
+    required: false
+    default: Rebuild
+  branch:
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Rebuild Branch
+      shell: bash
+      env:
+        INPUT_MESSAGE: ${{ inputs.message }}
+        INPUT_BRANCH: ${{ inputs.branch }}
+      run: |
+        set -euo pipefail
+        BRANCH="${INPUT_BRANCH:-${GITHUB_REF#refs/heads/}}"
+        MSG="${INPUT_MESSAGE:-Rebuild}"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout --orphan temp
+        git add -A
+        git commit -m "$MSG"
+        git branch -D "$BRANCH"
+        git branch -m "$BRANCH"
+        git push -f origin "$BRANCH"
+        echo "已把 $BRANCH 压成单个提交：$MSG"
