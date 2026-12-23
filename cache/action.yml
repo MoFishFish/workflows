@@ -1,0 +1,44 @@
+name: Cache
+description: actions/cache@v6 (Node 24)
+inputs:
+  path:
+    description: Cache paths
+    required: true
+  key:
+    description: Cache key
+    required: true
+  restore-keys:
+    description: Restore keys
+    required: false
+  upload-chunk-size:
+    description: Chunk size
+    required: false
+  enableCrossOsArchive:
+    default: 'false'
+    description: Cross OS archive
+    required: false
+  fail-on-cache-miss:
+    default: 'false'
+    description: Fail on miss
+    required: false
+  lookup-only:
+    default: 'false'
+    description: Lookup only
+    required: false
+outputs:
+  cache-hit:
+    description: Cache hit
+    value: ${{ steps.cache.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: ${{ inputs.path }}
+        key: ${{ inputs.key }}
+        restore-keys: ${{ inputs.restore-keys }}
+        upload-chunk-size: ${{ inputs.upload-chunk-size }}
+        enableCrossOsArchive: ${{ inputs.enableCrossOsArchive }}
+        fail-on-cache-miss: ${{ inputs.fail-on-cache-miss }}
+        lookup-only: ${{ inputs.lookup-only }}

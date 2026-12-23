@@ -1,0 +1,36 @@
+name: Rebuild
+
+on:
+  workflow_dispatch:
+concurrency:
+  group: workflows
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  rebuild:
+    name: Rebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: MoFishFish/workflows/checkout@v1
+        with:
+          fetch-depth: 0
+
+      - name: Rebuild Branch
+        uses: MoFishFish/workflows/rebuild-step@v1
+
+  cleanup:
+    name: Cleanup Runs
+    needs: rebuild
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cleanup Runs
+        uses: MoFishFish/workflows/cleanup-runs@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}

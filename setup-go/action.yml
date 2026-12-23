@@ -1,0 +1,77 @@
+name: Setup Go
+description: actions/setup-go@v7 (Node 24)
+inputs:
+  go-version:
+    description: Go version
+    required: false
+  go-version-file:
+    description: Go version file
+    required: false
+  check-latest:
+    description: Check latest
+    required: false
+    default: 'false'
+  token:
+    description: Token
+    required: false
+  cache:
+    description: Cache
+    required: false
+    default: 'true'
+  cache-dependency-path:
+    description: Cache dependency path
+    required: false
+  architecture:
+    description: Architecture
+    required: false
+  go-download-base-url:
+    description: Download mirror
+    required: false
+outputs:
+  go-version:
+    description: Installed Go version
+    value: ${{ steps.go.outputs.go-version }}
+  cache-hit:
+    description: Cache hit
+    value: ${{ steps.go.outputs.cache-hit }}
+  GOPATH:
+    description: GOPATH
+    value: ${{ steps.go.outputs.GOPATH }}
+  GOBIN:
+    description: GOBIN
+    value: ${{ steps.go.outputs.GOBIN }}
+  go-bin-path:
+    description: Go bin path
+    value: ${{ steps.go.outputs.go-bin-path }}
+  GOROOT:
+    description: GOROOT
+    value: ${{ steps.go.outputs.GOROOT }}
+  GOCACHE:
+    description: GOCACHE
+    value: ${{ steps.go.outputs.GOCACHE }}
+  GOMODCACHE:
+    description: GOMODCACHE
+    value: ${{ steps.go.outputs.GOMODCACHE }}
+  GOOS:
+    description: GOOS
+    value: ${{ steps.go.outputs.GOOS }}
+  GOARCH:
+    description: GOARCH
+    value: ${{ steps.go.outputs.GOARCH }}
+  GOTOOLDIR:
+    description: GOTOOLDIR
+    value: ${{ steps.go.outputs.GOTOOLDIR }}
+runs:
+  using: composite
+  steps:
+    - id: go
+      uses: actions/setup-go@v7
+      with:
+        go-version: ${{ inputs.go-version }}
+        go-version-file: ${{ inputs.go-version-file }}
+        check-latest: ${{ inputs.check-latest }}
+        token: ${{ inputs.token || github.token }}
+        cache: ${{ inputs.cache }}
+        cache-dependency-path: ${{ inputs.cache-dependency-path }}
+        architecture: ${{ inputs.architecture }}
+        go-download-base-url: ${{ inputs.go-download-base-url }}
