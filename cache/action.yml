@@ -25,10 +25,6 @@ inputs:
     default: 'false'
     description: Lookup only
     required: false
-  save-always:
-    default: 'false'
-    description: Save always
-    required: false
 outputs:
   cache-hit:
     description: Cache hit
@@ -46,4 +42,3 @@ runs:
         enableCrossOsArchive: ${{ inputs.enableCrossOsArchive }}
         fail-on-cache-miss: ${{ inputs.fail-on-cache-miss }}
         lookup-only: ${{ inputs.lookup-only }}
-        save-always: ${{ inputs.save-always }}
